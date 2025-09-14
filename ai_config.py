@@ -63,7 +63,17 @@ class AIConfig:
             self.__model_name = self._get_str("MODEL_NAME")
         return self.__model_name
 
+    @property
+    def reasoning_effort(self) -> str:
+        """
+        Get the reasoning effort level from the environment variables.
+        """
+        if self.__reasoning_effort == "":
+            self.__reasoning_effort = self._get_str("REASONING_EFFORT")
+        return self.__reasoning_effort
+
     def __init__(self) -> None:
         load_dotenv()
         self.__openai_api_key: str = ""
         self.__model_name: str = ""
+        self.__reasoning_effort: str = ""
